@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 16px;
+    font-size: 12px;
+    color: #2c2c2c;
+    background: #fff;
+  }
+  button {
+    width: 100%;
+    padding: 10px 12px;
+    background: #18a0fb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: background 0.15s;
+  }
+  button:hover { background: #0d8fea; }
+  button:active { background: #0a7fd4; }
+  .section-label {
+    display: block;
+    margin: 4px 0 6px 0;
+    font-weight: 600;
+    color: #555;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .components {
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    padding: 4px;
+    max-height: 180px;
+    overflow-y: auto;
+    margin-bottom: 14px;
+    background: #fafafa;
+  }
+  .component-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+  }
+  .component-item:last-child { border-bottom: none; }
+  .component-item input[type="checkbox"] {
+    margin-right: 10px;
+    margin-top: 2px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .component-item label {
+    flex: 1;
+    cursor: pointer;
+    line-height: 1.4;
+    min-width: 0;
+  }
+  .component-name {
+    font-weight: 600;
+    color: #2c2c2c;
+    font-size: 12px;
+  }
+  .component-preview {
+    color: #888;
+    font-size: 11px;
+    margin-top: 3px;
+    word-break: break-word;
+    line-height: 1.3;
+  }
+  textarea {
+    width: 100%;
+    height: 130px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    resize: vertical;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+  textarea:focus { outline: none; border-color: #18a0fb; }
+  .status {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  .status.error { background: #fef0f0; color: #c43d3d; border: 1px solid #f5c2c2; }
+  .status.success { background: #ecf9ec; color: #2a8f2a; border: 1px solid #c5e6c5; }
+  .empty {
+    color: #aaa;
+    text-align: center;
+    padding: 24px 12px;
+    font-style: italic;
+    font-size: 11px;
+  }
+</style>
+</head>
+<body>
+  <button id="identify-btn">Identify Template Components</button>
+
+  <div id="status"></div>
+
+  <span class="section-label">Text Components</span>
+  <div id="components" class="components">
+    <div class="empty">프레임을 선택한 뒤 위 버튼을 누르세요</div>
+  </div>
+
+  <span class="section-label">Variant Copies (한 줄에 하나씩)</span>
+  <textarea id="variants" placeholder="예시:&#10;3일 만에 시작하세요&#10;지금 가입하면 50% 할인&#10;당신의 첫 캠페인을 무료로"></textarea>
+
+  <button id="generate-btn">Generate Ad Variants</button>
+
+<script>
+  const identifyBtn = document.getElementById('identify-btn');
+  const generateBtn = document.getElementById('generate-btn');
+  const componentsDiv = document.getElementById('components');
+  const variantsTextarea = document.getElementById('variants');
+  const statusDiv = document.getElementById('status');
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function(c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function showStatus(msg, type) {
+    statusDiv.innerHTML = '<div class="status ' + type + '">' + escapeHtml(msg) + '</div>';
+    if (type === 'success') {
+      setTimeout(function() { statusDiv.innerHTML = ''; }, 3500);
+    }
+  }
+
+  identifyBtn.onclick = function() {
+    statusDiv.innerHTML = '';
+    parent.postMessage({ pluginMessage: { type: 'identify-components' } }, '*');
+  };
+
+  generateBtn.onclick = function() {
+    const checkboxes = componentsDiv.querySelectorAll('input[type="checkbox"]:checked');
+    const selectedIds = Array.prototype.slice.call(checkboxes).map(function(c) { return c.value; });
+
+    const variants = variantsTextarea.value
+      .split('\n')
+      .map(function(s) { return s.trim(); })
+      .filter(function(s) { return s.length > 0; });
+
+    if (selectedIds.length === 0) {
+      showStatus('바꿀 텍스트를 하나 이상 체크해주세요.', 'error');
+      return;
+    }
+    if (variants.length === 0) {
+      showStatus('변형 카피를 입력해주세요.', 'error');
+      return;
+    }
+
+    parent.postMessage({
+      pluginMessage: { type: 'generate-variants', selectedIds: selectedIds, variants: variants }
+    }, '*');
+  };
+
+  window.onmessage = function(event) {
+    const msg = event.data.pluginMessage;
+    if (!msg) return;
+
+    if (msg.type === 'components-found') {
+      if (msg.components.length === 0) {
+        componentsDiv.innerHTML = '<div class="empty">텍스트를 찾을 수 없습니다.</div>';
+        return;
+      }
+      componentsDiv.innerHTML = msg.components.map(function(c) {
+        const preview = c.characters.length > 80
+          ? c.characters.substring(0, 80) + '...'
+          : c.characters;
+        return '<div class="component-item">' +
+          '<input type="checkbox" id="cb-' + escapeHtml(c.id) + '" value="' + escapeHtml(c.id) + '" checked />' +
+          '<label for="cb-' + escapeHtml(c.id) + '">' +
+            '<div class="component-name">' + escapeHtml(c.name) + '</div>' +
+            '<div class="component-preview">' + escapeHtml(preview) + '</div>' +
+          '</label>' +
+        '</div>';
+      }).join('');
+      showStatus(msg.components.length + '개의 텍스트를 찾았습니다.', 'success');
+      return;
+    }
+
+    if (msg.type === 'generation-complete') {
+      showStatus(msg.count + '개의 변형 프레임이 생성되었습니다.', 'success');
+      return;
+    }
+
+    if (msg.type === 'error') {
+      showStatus(msg.message, 'error');
+      return;
+    }
+  };
+</script>
+</body>
+</html>

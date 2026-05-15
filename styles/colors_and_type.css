@@ -1,0 +1,266 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Demodev Design Kit — Foundations
+   Color + Type tokens distilled from the demodev_Design_Kit Figma file.
+   Based on HeroUI palette + Tailwind shadow scale + Pretendard typography.
+   ─────────────────────────────────────────────────────────────────────── */
+
+/* Pretendard — primary type. dynamic-subset variant from cdn.jsdelivr.net.
+   Hakgyoansim Allimjang OTF (handwritten Korean accent face) is not available
+   from a CDN — we fall back to "Gaegu" (Google Fonts) as the closest
+   handwritten Korean-friendly accent. Flagged in README. */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=JetBrains+Mono:wght@500&display=swap");
+
+:root {
+  /* ── Common ─────────────────────────────────────────────────────────── */
+  --color-common-white:        #ffffff;
+  --color-common-black:        #000000;
+  --color-common-transparent:  rgba(0,0,0,0);
+
+  /* ── Accent (Primary brand — HeroUI blue) ──────────────────────────── */
+  --color-accent-50:   #eff6ff;
+  --color-accent-100:  #dbeafe;
+  --color-accent-200:  #bfdbfe;
+  --color-accent-300:  #93c5fd;
+  --color-accent-400:  #60a5fa;
+  --color-accent-500:  #1571f3;  /* primary */
+  --color-accent-600:  #0b4899;
+  --color-accent-700:  #1e40af;
+  --color-accent-800:  #1e3a8a;
+  --color-accent-900:  #172554;
+
+  /* Semantic — Success / Warning / Danger */
+  --color-success-50:  #ecfdf5;
+  --color-success-100: #d1fae5;
+  --color-success-300: #6ee7b7;
+  --color-success-500: #27c961;
+  --color-success-600: #059669;
+  --color-success-700: #047857;
+
+  --color-warning-50:  #fefce8;
+  --color-warning-100: #fef9c3;
+  --color-warning-300: #fde047;
+  --color-warning-500: #ffdc18;
+  --color-warning-600: #ca8a04;
+  --color-warning-700: #a16207;
+
+  --color-danger-50:   #fee8ea;     /* rgb(254,232,234) */
+  --color-danger-100:  #fecaca;
+  --color-danger-300:  #fca5a5;
+  --color-danger-500:  #ef1026;     /* rgb(239,16,38) */
+  --color-danger-600:  #dc2626;
+  --color-danger-700:  #b91c1c;
+
+  /* Accent-tints used in Figma */
+  --color-accent-tint-50:  #e7f1fe;  /* rgb(231,241,254) */
+  --color-accent-tint-700: #0b4899;  /* rgb(11,72,153) — heading on tint */
+
+  /* Secondary accent — purple, used for the handwritten section labels */
+  --color-purple-300: #b38ae6;       /* rgb(179,138,230) — "Color System" title color */
+  --color-purple-500: #9747ff;       /* rgb(151,71,255) — stroke accent */
+  --color-purple-600: #7507e3;       /* rgb(117,7,227)  — measure lines */
+  --color-purple-700: #8a38f5;       /* rgb(138,56,245) — dashed group outlines */
+
+  --color-pink-500:   #ec5084;       /* rgb(236,80,132) */
+
+  /* ── Gray scale (Zinc) — primary neutral ramp ──────────────────────── */
+  --color-gray-50:  #fafafa;   /* rgb(250,250,250) */
+  --color-gray-100: #f5f5f5;   /* rgb(245,245,245) */
+  --color-gray-150: #f4f4f5;   /* rgb(244,244,245) */
+  --color-gray-200: #e4e4e7;   /* rgb(228,228,231) */
+  --color-gray-300: #d4d4d8;   /* rgb(212,212,216) */
+  --color-gray-400: #a1a1aa;   /* rgb(161,161,170) */
+  --color-gray-500: #71717a;   /* rgb(113,113,122) */
+  --color-gray-600: #52525b;   /* rgb(82,82,91) */
+  --color-gray-700: #3f3f46;   /* rgb(63,63,70) */
+  --color-gray-800: #27272a;   /* rgb(39,39,42) */
+  --color-gray-900: #18181b;   /* rgb(24,24,27) */
+  --color-gray-950: #0a0a0a;
+
+  /* ── Opacity scales — Gray (#18181b) at 3 → 100 ────────────────────── */
+  --opacity-gray-50:  rgba(24,24,27,0.03);
+  --opacity-gray-100: rgba(24,24,27,0.05);
+  --opacity-gray-200: rgba(24,24,27,0.08);
+  --opacity-gray-300: rgba(24,24,27,0.12);
+  --opacity-gray-400: rgba(24,24,27,0.20);
+  --opacity-gray-500: rgba(24,24,27,0.36);
+  --opacity-gray-600: rgba(24,24,27,0.56);
+  --opacity-gray-700: rgba(24,24,27,0.70);
+  --opacity-gray-800: rgba(24,24,27,0.85);
+  --opacity-gray-900: rgba(24,24,27,0.92);
+
+  /* ── Opacity scales — White ─────────────────────────────────────────── */
+  --opacity-white-50:  rgba(255,255,255,0.03);
+  --opacity-white-100: rgba(255,255,255,0.05);
+  --opacity-white-200: rgba(255,255,255,0.10);
+  --opacity-white-300: rgba(255,255,255,0.16);
+  --opacity-white-400: rgba(255,255,255,0.24);
+  --opacity-white-500: rgba(255,255,255,0.36);
+  --opacity-white-600: rgba(255,255,255,0.56);
+  --opacity-white-700: rgba(255,255,255,0.72);
+  --opacity-white-800: rgba(255,255,255,0.85);
+  --opacity-white-900: rgba(255,255,255,0.92);
+
+  /* ── Semantic surface / text — light mode default ──────────────────── */
+  --surface-page:        var(--color-common-white);
+  --surface-subtle:      var(--color-gray-50);
+  --surface-muted:       var(--color-gray-100);
+  --surface-raised:      var(--color-common-white);
+  --surface-inverse:     var(--color-gray-900);
+
+  --border-subtle:       var(--opacity-gray-200);     /* rgba(82,82,91,.08) ≈ */
+  --border-default:      var(--color-gray-200);
+  --border-strong:       var(--color-gray-300);
+  --border-focus:        var(--color-accent-500);
+
+  --fg-1:                var(--color-common-black);    /* primary text */
+  --fg-2:                var(--color-gray-600);        /* secondary text */
+  --fg-3:                var(--color-gray-500);        /* muted text */
+  --fg-4:                var(--color-gray-400);        /* placeholder */
+  --fg-on-accent:        var(--color-common-white);
+  --fg-on-inverse:       var(--color-common-white);
+  --fg-link:             var(--color-accent-500);
+  --fg-accent:           var(--color-accent-500);
+  --fg-danger:           var(--color-danger-500);
+  --fg-success:          var(--color-success-500);
+  --fg-warning:          var(--color-warning-700);
+
+  /* ── Type stacks ───────────────────────────────────────────────────── */
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+               "system-ui", Roboto, "Helvetica Neue", "Segoe UI",
+               "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-display: var(--font-sans);
+  --font-script: "Gaegu", "Pretendard Variable", cursive;   /* Hakgyoansim substitute */
+  --font-mono:  "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* ── Type scale (Figma: Display / Heading / Body / Caption) ────────── */
+  /* Display */
+  --type-display-1-size:   80px;  --type-display-1-lh:  96px;
+  --type-display-2-size:   64px;  --type-display-2-lh:  76.8px;
+  --type-display-3-size:   48px;  --type-display-3-lh:  57.6px;
+  --type-display-4-size:   40px;  --type-display-4-lh:  48px;
+
+  /* Heading */
+  --type-heading-1-size:   32px;  --type-heading-1-lh:  41.6px;
+  --type-heading-2-size:   28px;  --type-heading-2-lh:  36.4px;
+  --type-heading-3-size:   24px;  --type-heading-3-lh:  31.2px;
+  --type-heading-4-size:   22px;  --type-heading-4-lh:  28.6px;
+  --type-heading-5-size:   20px;  --type-heading-5-lh:  26px;
+
+  /* Body */
+  --type-body-1-size:      18px;  --type-body-1-lh:     27px;     /* 150% */
+  --type-body-2-size:      16px;  --type-body-2-lh:     24px;
+  --type-body-3-size:      14px;  --type-body-3-lh:     21px;
+
+  /* Caption */
+  --type-caption-1-size:   12px;  --type-caption-1-lh:  15.6px;   /* 130% */
+  --type-caption-2-size:   10px;  --type-caption-2-lh:  14px;     /* 140% */
+
+  /* Tracking (Figma uses -1% baseline, +50% body) */
+  --tracking-tight: -0.020em;
+  --tracking-snug:  -0.010em;
+  --tracking-base:   0;
+  --tracking-wide:   0.006em;
+
+  /* ── Spacing scale (4-multiple base, 2px refinements) ──────────────── */
+  --space-0:   0;
+  --space-1:   2px;
+  --space-2:   4px;
+  --space-3:   6px;
+  --space-4:   8px;
+  --space-5:  10px;
+  --space-6:  12px;
+  --space-7:  14px;
+  --space-8:  16px;
+  --space-10: 20px;
+  --space-12: 24px;
+  --space-16: 32px;
+  --space-20: 40px;
+  --space-24: 48px;
+  --space-28: 56px;
+  --space-32: 64px;
+  --space-36: 72px;
+  --space-40: 80px;
+
+  /* ── Radius scale (nested-radius rule: outer/inner pairs) ──────────── */
+  --radius-xs:  6px;
+  --radius-sm:  8px;
+  --radius-md: 10px;   /* button default */
+  --radius-lg: 12px;   /* card / chip / input */
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --radius-4xl: 32px;
+  --radius-5xl: 40px;
+  --radius-full: 9999px;
+
+  /* ── Shadow scale (Tailwind-derived; subtle, neutral-tinted) ───────── */
+  --shadow-xs: 0 1px 2px 0 rgba(0,0,0,0.04);
+  --shadow-sm: 0 1px 3px 0 rgba(0,0,0,0.06), 0 1px 2px 0 rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.10), 0 8px 10px -6px rgba(0,0,0,0.04);
+  --shadow-overlay: 0 25px 50px -12px rgba(0,0,0,0.25);
+  --shadow-focus-ring: 0 0 0 3px rgba(21,113,243,0.20);
+
+  /* ── Layout / motion ───────────────────────────────────────────────── */
+  --breakpoint-mobile:  360px;
+  --breakpoint-tablet:  768px;
+  --breakpoint-desktop: 1024px;
+  --breakpoint-wide:    1440px;
+
+  --duration-fast:   120ms;
+  --duration-base:   180ms;
+  --duration-slow:   260ms;
+  --ease-out:        cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:     cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ── Dark mode override ───────────────────────────────────────────────── */
+[data-theme="dark"], .theme-dark {
+  --surface-page:    var(--color-gray-900);
+  --surface-subtle:  var(--color-gray-800);
+  --surface-muted:   var(--color-gray-700);
+  --surface-raised:  var(--color-gray-800);
+  --surface-inverse: var(--color-gray-50);
+
+  --border-subtle:   var(--opacity-white-200);
+  --border-default:  var(--color-gray-700);
+  --border-strong:   var(--color-gray-600);
+
+  --fg-1: var(--color-gray-50);
+  --fg-2: var(--color-gray-300);
+  --fg-3: var(--color-gray-400);
+  --fg-4: var(--color-gray-500);
+}
+
+/* ── Semantic text classes (drop-in helpers) ─────────────────────────── */
+html, body {
+  font-family: var(--font-sans);
+  color: var(--fg-1);
+  background: var(--surface-page);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.display-1 { font: 700 var(--type-display-1-size)/var(--type-display-1-lh) var(--font-display); letter-spacing: var(--tracking-tight); }
+.display-2 { font: 700 var(--type-display-2-size)/var(--type-display-2-lh) var(--font-display); letter-spacing: var(--tracking-tight); }
+.display-3 { font: 700 var(--type-display-3-size)/var(--type-display-3-lh) var(--font-display); letter-spacing: var(--tracking-tight); }
+.display-4 { font: 700 var(--type-display-4-size)/var(--type-display-4-lh) var(--font-display); letter-spacing: var(--tracking-tight); }
+
+.heading-1, h1 { font: 700 var(--type-heading-1-size)/var(--type-heading-1-lh) var(--font-sans); letter-spacing: var(--tracking-snug); }
+.heading-2, h2 { font: 700 var(--type-heading-2-size)/var(--type-heading-2-lh) var(--font-sans); letter-spacing: var(--tracking-snug); }
+.heading-3, h3 { font: 700 var(--type-heading-3-size)/var(--type-heading-3-lh) var(--font-sans); letter-spacing: var(--tracking-snug); }
+.heading-4, h4 { font: 700 var(--type-heading-4-size)/var(--type-heading-4-lh) var(--font-sans); letter-spacing: var(--tracking-snug); }
+.heading-5, h5 { font: 700 var(--type-heading-5-size)/var(--type-heading-5-lh) var(--font-sans); letter-spacing: var(--tracking-snug); }
+
+.body-1, p  { font: 500 var(--type-body-1-size)/var(--type-body-1-lh) var(--font-sans); letter-spacing: var(--tracking-snug); }
+.body-2     { font: 500 var(--type-body-2-size)/var(--type-body-2-lh) var(--font-sans); letter-spacing: var(--tracking-snug); }
+.body-3     { font: 500 var(--type-body-3-size)/var(--type-body-3-lh) var(--font-sans); letter-spacing: var(--tracking-snug); }
+
+.caption-1, small { font: 500 var(--type-caption-1-size)/var(--type-caption-1-lh) var(--font-sans); letter-spacing: var(--tracking-snug); }
+.caption-2        { font: 500 var(--type-caption-2-size)/var(--type-caption-2-lh) var(--font-sans); letter-spacing: var(--tracking-snug); }
+
+code, kbd, pre, .mono { font-family: var(--font-mono); }
+.script { font-family: var(--font-script); font-weight: 700; letter-spacing: 0; }
